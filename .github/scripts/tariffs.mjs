@@ -461,6 +461,9 @@ function pdfToText(file) {
   return execFileSync('pdftotext', ['-layout', file, '-'], { encoding: 'utf8' });
 }
 
+// The grids the tests check the manifest and the docs against.
+const FIXTURES = join('test', 'fixtures');
+
 // Download the grid of every offer through the website form, the way a
 // visitor does (the form refuses scripted posts: a real browser is needed).
 async function downloadGrids(directory) {
@@ -471,11 +474,27 @@ async function downloadGrids(directory) {
     throw new Error('Playwright is needed: npm install --no-save playwright');
   }
   const browser = await chromium.launch();
+  let downloaded = 0;
   try {
     for (const offer of OFFERS) {
       const page = await browser.newPage({ acceptDownloads: true });
       await page.goto(FORM_URL, { waitUntil: 'networkidle' });
       const form = page.locator('form.webform-submission-tariff-simulation-form');
+      const labels = await form.locator('select[name=offer] option').allTextContents();
+      if (!labels.some((label) => label.trim() === offer.label)) {
+        // An offer the website no longer sells: its templates stay (users keep
+        // contracts made from them, and a template key is never dropped), on
+        // the last grid known, so they come out unchanged.
+        copyFileSync(
+          join(FIXTURES, `grid-${offer.key}.txt`),
+          join(directory, `grid-${offer.key}.txt`),
+        );
+        console.log(
+          `::warning::${offer.label} is no longer offered on the website: its templates keep their prices`,
+        );
+        await page.close();
+        continue;
+      }
       await form.locator('select[name=offer]').selectOption({ label: offer.label });
       // Choosing the offer rebuilds the form (Drupal AJAX): wait for it.
       await page.waitForLoadState('networkidle');
@@ -502,15 +521,17 @@ async function downloadGrids(directory) {
       await (await download).saveAs(file);
       writeFileSync(join(directory, `grid-${offer.key}.txt`), pdfToText(file));
       console.log(`Downloaded the ${offer.label} grid`);
+      downloaded += 1;
       await page.close();
     }
   } finally {
     await browser.close();
   }
+  // No offer at all means the form changed, not that every offer ended.
+  if (downloaded === 0) {
+    throw new Error('No offer found in the website form');
+  }
 }
-
-// The grids the tests check the manifest and the docs against.
-const FIXTURES = join('test', 'fixtures');
 
 function update(directory) {
   const grids = {};
@@ -528,7 +549,11 @@ function update(directory) {
     JSON.parse(readFileSync(manifestFile, 'utf8')),
     grids,
   );
-  const date = Object.values(grids)[0].date;
+  // The newest grid: an offer no longer sold keeps an older one.
+  const date = Object.values(grids)
+    .map((grid) => grid.date)
+    .sort()
+    .at(-1);
   if (changed.length > 0) {
     writeFileSync(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
     writeFileSync(

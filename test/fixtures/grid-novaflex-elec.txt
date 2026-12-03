@@ -3,7 +3,7 @@
  Offre à prix indexé sur le Tarif de Vente Règlementé de l'Electricité
  Offre pour les clients particuliers en vue d’un usage domestique
  et aux professionnels consommant moins de 36 kVA
- pour toute souscription entre le 01/11/2026 et le 30/11/2026 pour BORDEAUX.
+ pour toute souscription entre le 01/12/2026 et le 31/12/2026 pour BORDEAUX.
 
  La présente fiche standardisée énonce les principaux éléments de la présente offre de fourniture, elle permet de comparer les offres commerciales des
  différents fournisseurs et est conforme à celle présentée dans les lignes directrices de la Commission de régulation de l’énergie.
@@ -16,7 +16,7 @@
    ----------------------------------------------------------------------------------------------------------------------------------------
      •    Offre de fourniture d’électricité verte à prix de marché indexé pendant 2 ans, sans engagement.
 
-     •    2% moins chère que le Tarif Réglementé de Vente (TRV) applicable à la date de souscription.
+     •    1% moins chère que le Tarif Réglementé de Vente (TRV) applicable à la date de souscription.
 
      •    Sur le site internet www.gazdebordeaux.fr, le client dispose d’un espace personnalisé accessible sans frais et d’un espace dédié au
           suivi et à la maîtrise de sa consommation.
@@ -140,23 +140,23 @@ RCS Bordeaux 502 941 479
                     (KVA)          ABONNEMENT             PRIX DU KWH           ABONNEMENT            HEURES PLEINES        HEURES CREUSES
                                     (€TTC /MOIS)          (€TTC /KWH)            (€TTC /MOIS)          (€TTC /KWH)            (€TTC /KWH)
 
-                       3                12,13                0,19680
+                       3                12,13                0,19843
 
-                       6                15,87                0,19680                 15,87                0,21067               0,15646
+                       6                15,87                0,19843                 15,87                0,21245               0,15768
 
-                       9                19,88                0,19526                 19,88                0,21067               0,15646
+                       9                19,88                0,19688                 19,88                0,21245               0,15768
 
-                      12                23,76                0,19526                 23,76                0,21067               0,15646
+                      12                23,76                0,19688                 23,76                0,21245               0,15768
 
-                      15                27,40                0,19526                 27,40                0,21067               0,15646
+                      15                27,40                0,19688                 27,40                0,21245               0,15768
 
-                      18                                                             31,14                0,21067               0,15646
+                      18                                                             31,14                0,21245               0,15768
 
-                      24                                                             39,13                0,21067               0,15646
+                      24                                                             39,13                0,21245               0,15768
 
-                      30                                                             46,46                0,21067               0,15646
+                      30                                                             46,46                0,21245               0,15768
 
-                      36                                                             53,88                0,21067               0,15646
+                      36                                                             53,88                0,21245               0,15768
 
 
 

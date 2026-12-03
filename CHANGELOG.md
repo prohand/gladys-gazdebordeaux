@@ -13,6 +13,7 @@ the notes of the version's GitHub Release.
 ### Changed
 
 - Electricity contract templates: NovaFixe Bonus Élec is no longer sold by Gaz de Bordeaux since December 2026. Its two templates stay, with the prices of its last grid (2026-11-01), for the contracts signed before; their description and the docs say so.
+- Electricity contract templates: default prices of the official 2026-12-01 Gaz de Bordeaux grid (novafixe-elec-base, novafixe-elec-peak-off-peak, novaflex-elec-base, novaflex-elec-peak-off-peak).
 
 ## [1.1.6] - 2026-12-03
 

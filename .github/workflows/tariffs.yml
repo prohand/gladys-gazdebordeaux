@@ -32,7 +32,10 @@ concurrency:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright installs Chromium and its system libraries only on the
+    # Ubuntu releases it supports, and ubuntu-latest moved to 26.04, which
+    # Playwright 1.56.1 refuses ("does not support chromium on ubuntu26.04").
+    runs-on: ubuntu-24.04
     permissions:
       contents: write # push the update branch
       pull-requests: write # open the pull request

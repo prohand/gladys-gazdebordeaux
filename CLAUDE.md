@@ -125,6 +125,10 @@ There is no public API: the client calls the JSON endpoints the customer website
   (never update them). Prices are template `inputs`:
   a fixed-price contract keeps the price of its subscription date. Never rename a template key.
   Electricity only (Gladys contracts do not cover gas). Peak/Off-peak needs half-hourly readings.
+  An offer the website no longer sells is marked `retired` in `OFFERS` (NovaFixe Bonus Élec since
+  December 2026): its templates stay on its last grid of `test/fixtures/`, their description says
+  so (a reworded description keeps the template's version). An offer that leaves the form
+  unannounced is kept the same way, with a warning on the run.
 - **Contract prices** (`src/gazdebordeaux/prices.js`): read from espaceclient
   `tarifScale` (`prixTotalTTCAbo` or `abo.prixAboTTC`; `base` / `hp` / `hc`
   `.prixConsoUniteWithTaxeTTC`; gas `prixTotalTTCConso`), shown with every decimal given.

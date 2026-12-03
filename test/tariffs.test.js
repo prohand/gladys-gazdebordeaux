@@ -76,8 +76,45 @@ test('a text that is not a grid is refused rather than read wrong', () => {
 });
 
 test('the manifest templates are the ones the current grids give', () => {
-  const { changed } = updateManifest(manifest, current);
+  const { changed, reworded } = updateManifest(manifest, current);
   assert.deepEqual(changed, [], 'run: node .github/scripts/tariffs.mjs update test/fixtures');
+  assert.deepEqual(reworded, [], 'run: node .github/scripts/tariffs.mjs update test/fixtures');
+});
+
+test('a reworded offer takes its new description, same version', () => {
+  const { manifest: today } = updateManifest(manifest, current);
+  const before = structuredClone(today);
+  const bonus = before.energy_contracts.templates.find((t) => t.key === 'novafixe-bonus-elec-base');
+  const wording = bonus.description.en;
+  bonus.description.en = 'Old wording.';
+  const { manifest: updated, changed, reworded } = updateManifest(before, current);
+  assert.deepEqual(changed, [], 'not a new tariff');
+  assert.deepEqual(reworded, ['novafixe-bonus-elec-base']);
+  const after = updated.energy_contracts.templates.find((t) => t.key === bonus.key);
+  assert.equal(after.description.en, wording);
+  assert.equal(after.version, bonus.version);
+});
+
+test('a new month with the same prices keeps the description and its date', () => {
+  const { manifest: today } = updateManifest(manifest, current);
+  const next = structuredClone(current);
+  for (const grid of Object.values(next)) {
+    grid.date = '2099-01-01';
+  }
+  const { manifest: updated, changed, reworded } = updateManifest(today, next);
+  assert.deepEqual([changed, reworded], [[], []]);
+  assert.deepEqual(updated, today);
+});
+
+test('the retired offer is NovaFixe Bonus Élec, and its templates say so', () => {
+  assert.deepEqual(
+    OFFERS.filter((offer) => offer.retired).map((offer) => offer.key),
+    ['novafixe-bonus-elec'],
+  );
+  for (const key of ['novafixe-bonus-elec-base', 'novafixe-bonus-elec-peak-off-peak']) {
+    const template = manifest.energy_contracts.templates.find((t) => t.key === key);
+    assert.match(template.description.fr, /plus commercialisée/);
+  }
 });
 
 test('the price tables of the docs are the ones the current grids give', async () => {

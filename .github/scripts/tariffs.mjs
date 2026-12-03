@@ -36,7 +36,10 @@ const FORM_URL = 'https://www.gazdebordeaux.fr/nos-offres-d-energie/electricite'
 // Electricity prices do not depend on the town; the form needs one anyway.
 const POSTCODE = '33000';
 
-/** The offers, in manifest order. `label` is the option of the website form. */
+/**
+ * The offers, in manifest order. `label` is the option of the website form;
+ * a `retired` offer is no longer in it and keeps its last grid.
+ */
 export const OFFERS = [
   {
     key: 'novafixe-elec',
@@ -53,11 +56,14 @@ export const OFFERS = [
     key: 'novafixe-bonus-elec',
     label: 'Novafixe Bonus Élec',
     name: 'NovaFixe Bonus Élec',
+    // No longer sold since December 2026: kept on its last grid, for the
+    // contracts signed before (a template key is never dropped).
+    retired: true,
     description: {
-      en: 'Fixed-price offer with €100 off the first year: prices excl. taxes locked for 3 years from subscription, 10% below the regulated tariff.',
-      fr: 'Offre à prix fixe avec 100 € offerts la première année : prix HT bloqués 3 ans à la souscription, 10 % sous le tarif réglementé.',
-      de: 'Festpreisangebot mit 100 € Bonus im ersten Jahr: Preise ohne Steuern 3 Jahre ab Vertragsabschluss fest, 10 % unter dem regulierten Tarif.',
-      es: 'Oferta a precio fijo con 100 € de regalo el primer año: precios sin impuestos fijos 3 años desde la contratación, un 10 % bajo la tarifa regulada.',
+      en: 'No longer sold since December 2026, for contracts signed before. Fixed-price offer with €100 off the first year: prices excl. taxes locked for 3 years from subscription, 10% below the regulated tariff.',
+      fr: 'Offre plus commercialisée depuis décembre 2026, pour les contrats signés avant. Offre à prix fixe avec 100 € offerts la première année : prix HT bloqués 3 ans à la souscription, 10 % sous le tarif réglementé.',
+      de: 'Seit Dezember 2026 nicht mehr im Angebot, für vorher abgeschlossene Verträge. Festpreisangebot mit 100 € Bonus im ersten Jahr: Preise ohne Steuern 3 Jahre ab Vertragsabschluss fest, 10 % unter dem regulierten Tarif.',
+      es: 'Oferta ya no comercializada desde diciembre de 2026, para los contratos firmados antes. Oferta a precio fijo con 100 € de regalo el primer año: precios sin impuestos fijos 3 años desde la contratación, un 10 % bajo la tarifa regulada.',
     },
   },
   {
@@ -335,25 +341,37 @@ export function buildOfferTemplates(offer, grid) {
 const contentOf = (template) =>
   JSON.stringify({ ...template, version: undefined, description: undefined });
 
+// The description without its grid date: a new month keeps the text, a
+// reworded offer (a retired one, say) takes the new one.
+const wordingOf = (template) =>
+  JSON.stringify(template.description).replace(/\d{4}-\d{2}-\d{2}|\d{2}[./]\d{2}[./]\d{4}/g, '');
+
 /**
  * The manifest with its templates rebuilt from the grids. A template whose
  * content did not change keeps its version; a template no grid builds (the
  * "My contract" ones) is kept as is, after the built ones.
  * @param {object} manifest
  * @param {Record<string, ReturnType<typeof parseGrid>>} grids by offer key
- * @returns {{ manifest: object, changed: string[] }} the keys of the changed templates
+ * @returns {{ manifest: object, changed: string[], reworded: string[] }} the keys of
+ *   the templates whose prices changed (new version), and of those whose
+ *   description only changed (same version: not a new tariff)
  */
 export function updateManifest(manifest, grids) {
   const previous = new Map(
     (manifest.energy_contracts?.templates ?? []).map((template) => [template.key, template]),
   );
   const changed = [];
+  const reworded = [];
   const templates = OFFERS.filter((offer) => grids[offer.key])
     .flatMap((offer) => buildOfferTemplates(offer, grids[offer.key]))
     .map((template) => {
       const before = previous.get(template.key);
       if (before && contentOf(before) === contentOf(template)) {
-        return before;
+        if (wordingOf(before) === wordingOf(template)) {
+          return before;
+        }
+        reworded.push(template.key);
+        return { ...before, description: template.description };
       }
       changed.push(template.key);
       return template;
@@ -367,6 +385,7 @@ export function updateManifest(manifest, grids) {
   return {
     manifest: { ...manifest, energy_contracts: { ...manifest.energy_contracts, templates } },
     changed,
+    reworded,
   };
 }
 
@@ -464,6 +483,12 @@ function pdfToText(file) {
 // The grids the tests check the manifest and the docs against.
 const FIXTURES = join('test', 'fixtures');
 
+// The grid of an offer no longer in the form: the last one known, so that
+// its templates come out unchanged.
+function keepLastGrid(offer, directory) {
+  copyFileSync(join(FIXTURES, `grid-${offer.key}.txt`), join(directory, `grid-${offer.key}.txt`));
+}
+
 // Download the grid of every offer through the website form, the way a
 // visitor does (the form refuses scripted posts: a real browser is needed).
 async function downloadGrids(directory) {
@@ -477,18 +502,24 @@ async function downloadGrids(directory) {
   let downloaded = 0;
   try {
     for (const offer of OFFERS) {
+      if (offer.retired) {
+        // No longer sold: its templates stay (users keep contracts made from
+        // them, and a template key is never dropped) on its last grid known.
+        keepLastGrid(offer, directory);
+        console.log(`${offer.label} is retired: its templates keep their prices`);
+        continue;
+      }
       const page = await browser.newPage({ acceptDownloads: true });
-      await page.goto(FORM_URL, { waitUntil: 'networkidle' });
+      // Not "networkidle": the site's trackers can keep the network busy past
+      // any timeout. The form itself is what the next steps need.
+      await page.goto(FORM_URL, { waitUntil: 'load', timeout: 60_000 });
       const form = page.locator('form.webform-submission-tariff-simulation-form');
+      await form.locator('select[name=offer]').waitFor({ state: 'attached', timeout: 60_000 });
       const labels = await form.locator('select[name=offer] option').allTextContents();
       if (!labels.some((label) => label.trim() === offer.label)) {
-        // An offer the website no longer sells: its templates stay (users keep
-        // contracts made from them, and a template key is never dropped), on
-        // the last grid known, so they come out unchanged.
-        copyFileSync(
-          join(FIXTURES, `grid-${offer.key}.txt`),
-          join(directory, `grid-${offer.key}.txt`),
-        );
+        // Left the form unannounced: kept like a retired offer, and worth a
+        // look (mark it `retired`, reword its description and its docs).
+        keepLastGrid(offer, directory);
         console.log(
           `::warning::${offer.label} is no longer offered on the website: its templates keep their prices`,
         );
@@ -496,8 +527,9 @@ async function downloadGrids(directory) {
         continue;
       }
       await form.locator('select[name=offer]').selectOption({ label: offer.label });
-      // Choosing the offer rebuilds the form (Drupal AJAX): wait for it.
-      await page.waitForLoadState('networkidle');
+      // Choosing the offer rebuilds the form (Drupal AJAX): wait for it, the
+      // network going quiet being a hint only (see above).
+      await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
       await page.waitForTimeout(2000);
       await form.locator('input[name=post_code]').click();
       await form.locator('input[name=post_code]').pressSequentially(POSTCODE, { delay: 100 });
@@ -545,7 +577,7 @@ function update(directory) {
     throw new Error(`Expected ${OFFERS.length} grids in ${directory}`);
   }
   const manifestFile = 'gladys-assistant-integration.json';
-  const { manifest, changed } = updateManifest(
+  const { manifest, changed, reworded } = updateManifest(
     JSON.parse(readFileSync(manifestFile, 'utf8')),
     grids,
   );
@@ -554,8 +586,10 @@ function update(directory) {
     .map((grid) => grid.date)
     .sort()
     .at(-1);
-  if (changed.length > 0) {
+  if (changed.length > 0 || reworded.length > 0) {
     writeFileSync(manifestFile, `${JSON.stringify(manifest, null, 2)}\n`);
+  }
+  if (changed.length > 0) {
     writeFileSync(
       'CHANGELOG.md',
       addChangelogLine(

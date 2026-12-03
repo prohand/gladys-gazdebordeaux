@@ -144,11 +144,11 @@ The integration adds contract templates to the Gladys contract wizard
 (**Energy** → the meter contract), so Gladys computes the cost of your
 electricity at the Gaz de Bordeaux prices. One template per offer and option:
 
-| Offer               | Prices                                                             | Templates           |
-| ------------------- | ------------------------------------------------------------------ | ------------------- |
-| NovaFixe Élec       | locked for 3 years at subscription, 10% below the regulated tariff | Base, Peak/Off-peak |
-| NovaFixe Bonus Élec | like NovaFixe, plus €100 off the first year                        | Base, Peak/Off-peak |
-| NovaFlex Élec       | indexed on the regulated tariff (TRV), kWh excl. taxes 5% below it | Base, Peak/Off-peak |
+| Offer               | Prices                                                                              | Templates           |
+| ------------------- | ----------------------------------------------------------------------------------- | ------------------- |
+| NovaFixe Élec       | locked for 3 years at subscription, 10% below the regulated tariff                  | Base, Peak/Off-peak |
+| NovaFixe Bonus Élec | like NovaFixe, plus €100 off the first year; **no longer sold** since December 2026 | Base, Peak/Off-peak |
+| NovaFlex Élec       | indexed on the regulated tariff (TRV), kWh excl. taxes 5% below it                  | Base, Peak/Off-peak |
 
 **Your offer is not in the list?** (for example **Ecodigo Elec**, or an older
 offer no longer sold): pick the **My contract** template below, it works for
@@ -251,8 +251,9 @@ contract already created keeps its prices: see **When your prices change**.
 | 30 kVA | 46.46                | –                  | 0.20536 / 0.15280         | –                  | 0.21067 / 0.15646         |
 | 36 kVA | 53.88                | –                  | 0.20536 / 0.15280         | –                  | 0.21067 / 0.15646         |
 
-The subscription is the same for the three offers. NovaFixe Bonus Élec has the
-NovaFixe Élec prices.
+The subscription is the same for the three offers. NovaFixe Bonus Élec is no
+longer sold since December 2026: its templates keep the prices of its last grid
+(1 November 2026), for the contracts signed before.
 
 ### Good to know
 

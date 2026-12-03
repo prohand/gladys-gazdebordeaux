@@ -153,11 +153,11 @@ Die Integration fügt dem Vertragsassistenten von Gladys (**Energie** → Vertra
 des Zählers) Vertragsvorlagen hinzu, damit Gladys die Kosten Ihres Stroms zu
 den Preisen von Gaz de Bordeaux berechnet. Eine Vorlage pro Angebot und Option:
 
-| Angebot             | Preise                                                                 | Vorlagen    |
-| ------------------- | ---------------------------------------------------------------------- | ----------- |
-| NovaFixe Élec       | 3 Jahre ab Vertragsabschluss fest, 10 % unter dem regulierten Tarif    | Base, HT/NT |
-| NovaFixe Bonus Élec | wie NovaFixe, plus 100 € Bonus im ersten Jahr                          | Base, HT/NT |
-| NovaFlex Élec       | an den regulierten Tarif (TRV) gebunden, kWh ohne Steuern 5 % darunter | Base, HT/NT |
+| Angebot             | Preise                                                                                      | Vorlagen    |
+| ------------------- | ------------------------------------------------------------------------------------------- | ----------- |
+| NovaFixe Élec       | 3 Jahre ab Vertragsabschluss fest, 10 % unter dem regulierten Tarif                         | Base, HT/NT |
+| NovaFixe Bonus Élec | wie NovaFixe, plus 100 € Bonus im ersten Jahr; seit Dezember 2026 **nicht mehr im Angebot** | Base, HT/NT |
+| NovaFlex Élec       | an den regulierten Tarif (TRV) gebunden, kWh ohne Steuern 5 % darunter                      | Base, HT/NT |
 
 **Ihr Angebot ist nicht in der Liste?** (zum Beispiel **Ecodigo Elec** oder ein
 älteres, nicht mehr verkauftes Angebot): Wählen Sie die Vorlage **Mein
@@ -263,8 +263,10 @@ angelegter Vertrag behält seine Preise: siehe **Wenn sich Ihre Preise ändern**
 | 30 kVA   | 46,46               | –                  | 0,20536 / 0,15280 | –                  | 0,21067 / 0,15646 |
 | 36 kVA   | 53,88               | –                  | 0,20536 / 0,15280 | –                  | 0,21067 / 0,15646 |
 
-Die Grundgebühr ist bei allen drei Angeboten gleich. NovaFixe Bonus Élec hat
-die Preise von NovaFixe Élec.
+Die Grundgebühr ist bei allen drei Angeboten gleich. NovaFixe Bonus Élec ist
+seit Dezember 2026 nicht mehr im Angebot: seine Vorlagen behalten die Preise
+seiner letzten Preisliste (1. November 2026), für vorher abgeschlossene
+Verträge.
 
 ### Gut zu wissen
 

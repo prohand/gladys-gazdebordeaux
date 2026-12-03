@@ -154,11 +154,11 @@ L'intégration ajoute des modèles de contrat à l'assistant de contrat de Glady
 (**Énergie** → contrat du compteur), pour que Gladys calcule le coût de votre
 électricité au prix de Gaz de Bordeaux. Un modèle par offre et par option :
 
-| Offre               | Prix                                                         | Modèles              |
-| ------------------- | ------------------------------------------------------------ | -------------------- |
-| NovaFixe Élec       | fixes 3 ans à la souscription, 10 % sous le tarif réglementé | Base, Heures creuses |
-| NovaFixe Bonus Élec | comme NovaFixe, plus 100 € offerts la première année         | Base, Heures creuses |
-| NovaFlex Élec       | indexés sur le tarif réglementé (TRV), kWh HT 5 % en dessous | Base, Heures creuses |
+| Offre               | Prix                                                                                                | Modèles              |
+| ------------------- | --------------------------------------------------------------------------------------------------- | -------------------- |
+| NovaFixe Élec       | fixes 3 ans à la souscription, 10 % sous le tarif réglementé                                        | Base, Heures creuses |
+| NovaFixe Bonus Élec | comme NovaFixe, plus 100 € offerts la première année ; **plus commercialisée** depuis décembre 2026 | Base, Heures creuses |
+| NovaFlex Élec       | indexés sur le tarif réglementé (TRV), kWh HT 5 % en dessous                                        | Base, Heures creuses |
 
 **Votre offre n'est pas dans la liste ?** (par exemple **Ecodigo Elec**, ou une
 ancienne offre qui n'est plus vendue) : prenez le modèle **Mon contrat**
@@ -267,8 +267,9 @@ vos prix changent**.
 | 30 kVA    | 46,46             | –                   | 0,20536 / 0,15280  | –                   | 0,21067 / 0,15646  |
 | 36 kVA    | 53,88             | –                   | 0,20536 / 0,15280  | –                   | 0,21067 / 0,15646  |
 
-L'abonnement est le même pour les trois offres. NovaFixe Bonus Élec a les
-prix de NovaFixe Élec.
+L'abonnement est le même pour les trois offres. NovaFixe Bonus Élec n'est
+plus commercialisée depuis décembre 2026 : ses modèles gardent les prix de sa
+dernière grille (1er novembre 2026), pour les contrats signés avant.
 
 ### Bon à savoir
 

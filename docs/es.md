@@ -150,11 +150,11 @@ Gladys (**Energía** → contrato del contador), para que Gladys calcule el cost
 de su electricidad a los precios de Gaz de Bordeaux. Una plantilla por oferta y
 opción:
 
-| Oferta              | Precios                                                                   | Plantillas        |
-| ------------------- | ------------------------------------------------------------------------- | ----------------- |
-| NovaFixe Élec       | fijos 3 años desde la contratación, un 10 % bajo la tarifa regulada       | Base, Horas valle |
-| NovaFixe Bonus Élec | como NovaFixe, más 100 € de regalo el primer año                          | Base, Horas valle |
-| NovaFlex Élec       | indexados a la tarifa regulada (TRV), kWh sin impuestos un 5 % por debajo | Base, Horas valle |
+| Oferta              | Precios                                                                                             | Plantillas        |
+| ------------------- | --------------------------------------------------------------------------------------------------- | ----------------- |
+| NovaFixe Élec       | fijos 3 años desde la contratación, un 10 % bajo la tarifa regulada                                 | Base, Horas valle |
+| NovaFixe Bonus Élec | como NovaFixe, más 100 € de regalo el primer año; **ya no se comercializa** desde diciembre de 2026 | Base, Horas valle |
+| NovaFlex Élec       | indexados a la tarifa regulada (TRV), kWh sin impuestos un 5 % por debajo                           | Base, Horas valle |
 
 **¿Su oferta no está en la lista?** (por ejemplo **Ecodigo Elec**, o una oferta
 antigua que ya no se vende): elija la plantilla **Mi contrato** (más abajo),
@@ -257,8 +257,9 @@ contrato ya creado conserva sus precios: vea **Cuando cambian sus precios**.
 | 30 kVA   | 46,46             | –                  | 0,20536 / 0,15280       | –                  | 0,21067 / 0,15646       |
 | 36 kVA   | 53,88             | –                  | 0,20536 / 0,15280       | –                  | 0,21067 / 0,15646       |
 
-La suscripción es la misma para las tres ofertas. NovaFixe Bonus Élec tiene los
-precios de NovaFixe Élec.
+La suscripción es la misma para las tres ofertas. NovaFixe Bonus Élec ya no se
+comercializa desde diciembre de 2026: sus plantillas conservan los precios de
+su última tarifa (1 de noviembre de 2026), para los contratos firmados antes.
 
 ### Conviene saber
 

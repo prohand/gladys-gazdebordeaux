@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.8] - 2026-12-22
+
 ### Fixed
 
 - An error of Gladys right after the connection (restart, too many requests) no
@@ -247,7 +249,8 @@ the notes of the version's GitHub Release.
   Release, multi-arch build and GitHub Release workflows, Dependabot.
 - `SECURITY.md` and `CLAUDE.md`.
 
-[Unreleased]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.7...HEAD
+[Unreleased]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.8...HEAD
+[1.1.8]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.7...v1.1.8
 [1.1.7]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.6...v1.1.7
 [1.1.6]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.5...v1.1.6
 [1.1.5]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.4...v1.1.5

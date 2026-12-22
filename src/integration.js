@@ -228,11 +228,17 @@ export function createIntegration(
   });
 
   // --- Connection lifecycle -------------------------------------------------
-  gladys.on('connected', async () => {
-    config = normalizeConfig(await gladys.getConfig());
+  // Nobody awaits this listener: an error escaping it would stop the container.
+  // When Gladys refuses the read, the SDK still holds the configuration it read
+  // just before emitting 'connected'.
+  const onConnected = async () => {
+    config = normalizeConfig(await gladys.getConfig().catch(() => gladys.config));
     await refresh('startup');
     schedule();
-  });
+  };
+  gladys.on('connected', () =>
+    onConnected().catch((err) => logger.error(`Start failed: ${err.message}`)),
+  );
 
   gladys.on('disconnected', () => {
     stopTimer();

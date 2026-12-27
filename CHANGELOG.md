@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.9] - 2026-12-27
+
 ### Fixed
 
 - Memory growth: the date formatters are now reused instead of being created again for every date, which could fill the memory of the container over time.
@@ -253,7 +255,8 @@ the notes of the version's GitHub Release.
   Release, multi-arch build and GitHub Release workflows, Dependabot.
 - `SECURITY.md` and `CLAUDE.md`.
 
-[Unreleased]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.8...HEAD
+[Unreleased]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.9...HEAD
+[1.1.9]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.8...v1.1.9
 [1.1.8]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.7...v1.1.8
 [1.1.7]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.6...v1.1.7
 [1.1.6]: https://github.com/prohand/gladys-gazdebordeaux/compare/v1.1.5...v1.1.6

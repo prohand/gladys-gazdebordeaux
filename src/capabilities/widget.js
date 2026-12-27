@@ -23,6 +23,7 @@ import { findContract } from '../devices/index.js';
 import { STALE_AFTER_DAYS } from '../publish.js';
 import { refreshedMessage, errorMessage } from '../messages.js';
 import { localize, pick } from '../i18n.js';
+import { dateFormatter } from '../dateFormatter.js';
 
 const logger = createLogger({ name: 'widget' });
 
@@ -101,7 +102,7 @@ const LABELS = {
 const LANGUAGE_LOCALES = { en: 'en-GB', fr: 'fr-FR', de: 'de-DE', es: 'es-ES' };
 
 function formatDay(day, language) {
-  return new Intl.DateTimeFormat(LANGUAGE_LOCALES[language] ?? 'en-GB', {
+  return dateFormatter(LANGUAGE_LOCALES[language] ?? 'en-GB', {
     timeZone: 'UTC',
     day: 'numeric',
     month: 'short',
@@ -112,7 +113,7 @@ function formatDay(day, language) {
 // "jeu. 29 oct.": the day of the last tiles, short enough for a tile label
 // (≤ 24 characters, "Kosten Mi., 30. Sept." included).
 function shortDay(day, language) {
-  return new Intl.DateTimeFormat(LANGUAGE_LOCALES[language] ?? 'en-GB', {
+  return dateFormatter(LANGUAGE_LOCALES[language] ?? 'en-GB', {
     timeZone: 'UTC',
     weekday: 'short',
     day: 'numeric',
@@ -139,7 +140,7 @@ function lastDayLabels(lastDay) {
 }
 
 function formatTime(date, language) {
-  return new Intl.DateTimeFormat(LANGUAGE_LOCALES[language] ?? 'en-GB', {
+  return dateFormatter(LANGUAGE_LOCALES[language] ?? 'en-GB', {
     timeZone: TIME_ZONE,
     day: 'numeric',
     month: 'short',

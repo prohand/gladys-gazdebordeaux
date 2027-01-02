@@ -240,22 +240,22 @@ del contrato con el nuevo precio.
 ### Los precios por defecto: las tarifas oficiales
 
 Los valores propuestos por defecto son los de las **tarifas oficiales** de Gaz
-de Bordeaux (IVA incluido, aquí las del 1 de diciembre de 2026). Se descargan
+de Bordeaux (IVA incluido, aquí las del 1 de enero de 2027). Se descargan
 cada mes de gazdebordeaux.fr: cuando cambia un precio, una nueva versión de la
 integración propone los nuevos precios para los contratos creados después. Un
 contrato ya creado conserva sus precios: vea **Cuando cambian sus precios**.
 
 | Potencia | Suscripción / mes | NovaFixe: kWh Base | NovaFixe: punta / valle | NovaFlex: kWh Base | NovaFlex: punta / valle |
 | -------- | ----------------- | ------------------ | ----------------------- | ------------------ | ----------------------- |
-| 3 kVA    | 12,13             | 0,19517            | –                       | 0,19843            | –                       |
-| 6 kVA    | 15,87             | 0,19517            | 0,20890 / 0,15524       | 0,19843            | 0,21245 / 0,15768       |
-| 9 kVA    | 19,88             | 0,19366            | 0,20890 / 0,15524       | 0,19688            | 0,21245 / 0,15768       |
-| 12 kVA   | 23,76             | 0,19366            | 0,20890 / 0,15524       | 0,19688            | 0,21245 / 0,15768       |
-| 15 kVA   | 27,40             | 0,19366            | 0,20890 / 0,15524       | 0,19688            | 0,21245 / 0,15768       |
-| 18 kVA   | 31,14             | –                  | 0,20890 / 0,15524       | –                  | 0,21245 / 0,15768       |
-| 24 kVA   | 39,13             | –                  | 0,20890 / 0,15524       | –                  | 0,21245 / 0,15768       |
-| 30 kVA   | 46,46             | –                  | 0,20890 / 0,15524       | –                  | 0,21245 / 0,15768       |
-| 36 kVA   | 53,88             | –                  | 0,20890 / 0,15524       | –                  | 0,21245 / 0,15768       |
+| 3 kVA    | 12,13             | 0,19680            | –                       | 0,20006            | –                       |
+| 6 kVA    | 15,87             | 0,19680            | 0,21067 / 0,15646       | 0,20006            | 0,21422 / 0,15890       |
+| 9 kVA    | 19,88             | 0,19526            | 0,21067 / 0,15646       | 0,19850            | 0,21422 / 0,15890       |
+| 12 kVA   | 23,76             | 0,19526            | 0,21067 / 0,15646       | 0,19850            | 0,21422 / 0,15890       |
+| 15 kVA   | 27,40             | 0,19526            | 0,21067 / 0,15646       | 0,19850            | 0,21422 / 0,15890       |
+| 18 kVA   | 31,14             | –                  | 0,21067 / 0,15646       | –                  | 0,21422 / 0,15890       |
+| 24 kVA   | 39,13             | –                  | 0,21067 / 0,15646       | –                  | 0,21422 / 0,15890       |
+| 30 kVA   | 46,46             | –                  | 0,21067 / 0,15646       | –                  | 0,21422 / 0,15890       |
+| 36 kVA   | 53,88             | –                  | 0,21067 / 0,15646       | –                  | 0,21422 / 0,15890       |
 
 La suscripción es la misma para las tres ofertas. NovaFixe Bonus Élec ya no se
 comercializa desde diciembre de 2026: sus plantillas conservan los precios de

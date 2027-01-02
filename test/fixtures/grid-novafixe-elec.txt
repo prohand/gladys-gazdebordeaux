@@ -2,8 +2,8 @@
  Offre à prix fixe sur la part de l'électricité
 
  Offre pour les clients particuliers en vue d’un usage domestique
- et aux professionnels consommant moins de 36 kVA
- pour toute souscription entre le 01/12/2026 et le 31/12/2026 pour BORDEAUX.
+ et aux professionnels dont la puissance du compteur est inférieure à 36 kVA
+ pour toute souscription entre le 01/01/2027 et le 31/01/2027 pour BORDEAUX.
 
  La présente fiche standardisée énonce les principaux éléments de la présente offre de fourniture, elle permet de comparer les offres commerciales des
  différents fournisseurs et est conforme à celle présentée dans les lignes directrices de la Commission de régulation de l’énergie.
@@ -12,16 +12,14 @@
  réglementé de vente en électricité, si vous en faites la demande auprès du fournisseur historique.
 
 
-1.    CARACTÉRISTIQUES DE L’OFFRE ET SERVICES/OPTIONS INCLUS
-     ----------------------------------------------------------------------------------------------------------------------------------------
-     •    Offre de fourniture d’électricité verte à prix de marché fixe pendant 3 ans sans engagement.
+1. CARACTÉRISTIQUES DE L’OFFRE ET SERVICES/OPTIONS INCLUS
+   ----------------------------------------------------------------------------------------------------------------------------------------
+     •    Offre de fourniture d’électricité 100% verte à prix de marché fixe pendant 3 ans sans engagement.
 
-     •    3% moins chère que le Tarif Réglementé de Vente (TRV) applicable à la date de souscription.
+     •    2% moins chère que le Tarif Réglementé de Vente (TRV) applicable à la date de souscription.
 
      •    Sur le site internet www.gazdebordeaux.fr, le client dispose d’un espace personnalisé accessible sans frais et d’un espace dédié au
           suivi et à la maîtrise de sa consommation.
-
-     •    Pour les offres de fourniture d’électricité d’origine renouvelable :
 
      En 2025, l’électricité verte vendue par Gaz de Bordeaux est produite à partir de l’énergie solaire (15%), de l’hydraulique (37%) et de
      l’éolien (48%).
@@ -62,6 +60,7 @@
 
      •    Le fournisseur peut résilier un contrat pour défaut de paiement du client des factures qui lui sont adressées dans les délais prévus
           légalement.
+
 
 
 * Art. 4 des Conditions Générales de Vente (CGV)
@@ -112,9 +111,8 @@ RCS Bordeaux 502 941 479
            client. Dans le cas contraire, les factures lui sont communiquées sur support papier.
 
      •     Les clients dont les ressources du foyer sont inférieures à un certain seuil défini par décret bénéficient pour leur résidence principale
-           du chèque énergie institué par les articles L. 124-1 et suivants du Code de l’énergie et dont les modalités et conditions d’accès sont
-           définies par voie réglementaire. Ces modalités et conditions peuvent être consultées sur le site www.chequeenergie.fr. Un numéro
-           vert est également disponible pour toute information relative au chèque énergie : 0805 204 805
+           du chèque énergie institué par les articles L. 124-1 et suivants du Code de l’énergie. Informations :
+           https://www.chequeenergie.gouv.fr/ ; numéro vert : 0805 204 805.
 
 
 
@@ -141,23 +139,23 @@ RCS Bordeaux 502 941 479
                     (KVA)         ABONNEMENT             PRIX DU KWH          ABONNEMENT           HEURES PLEINES        HEURES CREUSES
                                    (€TTC /MOIS)          (€TTC /KWH)           (€TTC /MOIS)         (€TTC /KWH)            (€TTC /KWH)
 
-                      3                12,13               0,19517
+                      3                12,13               0,19680
 
-                      6                15,87               0,19517                 15,87               0,20890               0,15524
+                      6                15,87               0,19680                 15,87               0,21067               0,15646
 
-                      9                19,88               0,19366                 19,88               0,20890               0,15524
+                      9                19,88               0,19526                 19,88               0,21067               0,15646
 
-                     12                23,76               0,19366                 23,76               0,20890               0,15524
+                     12                23,76               0,19526                 23,76               0,21067               0,15646
 
-                     15                27,40               0,19366                 27,40               0,20890               0,15524
+                     15                27,40               0,19526                 27,40               0,21067               0,15646
 
-                     18                                                            31,14               0,20890               0,15524
+                     18                                                            31,14               0,21067               0,15646
 
-                     24                                                            39,13               0,20890               0,15524
+                     24                                                            39,13               0,21067               0,15646
 
-                     30                                                            46,46               0,20890               0,15524
+                     30                                                            46,46               0,21067               0,15646
 
-                     36                                                            53,88               0,20890               0,15524
+                     36                                                            53,88               0,21067               0,15646
 
 
 
